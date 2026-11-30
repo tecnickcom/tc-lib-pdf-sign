@@ -68,7 +68,7 @@ final class DigestAlgorithmTest extends TestCase
         ];
 
         foreach (DigestAlgorithm::cases() as $case) {
-            $this->assertSame($expected[$case->value] ?? null, $case->oid(), $case->value . ' OID');
+            $this->assertSame($expected[$case->value], $case->oid(), $case->value . ' OID');
             $this->assertSame($case->oid(), $client->hashAlgorithmOid($case->value), $case->value . ' request OID');
             $this->assertSame($case, DigestAlgorithm::tryFromOid($case->oid()), $case->value . ' round trip');
         }
