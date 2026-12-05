@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * DocTimeStampTest.php
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -28,7 +27,6 @@ use PHPUnit\Framework\TestCase;
 /**
  * DocTimeStamp Output Test
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

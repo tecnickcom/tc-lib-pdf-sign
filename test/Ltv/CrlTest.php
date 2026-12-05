@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * CrlTest.php
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -32,7 +31,6 @@ use Test\Fixture\Der;
 /**
  * CRL Test
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

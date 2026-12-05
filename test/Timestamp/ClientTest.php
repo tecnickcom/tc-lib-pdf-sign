@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * ClientTest.php
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -34,7 +33,6 @@ use Test\Fixture\Der;
 /**
  * Timestamp Client Test
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

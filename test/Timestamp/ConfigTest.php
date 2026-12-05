@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * ConfigTest.php
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -27,7 +26,6 @@ use PHPUnit\Framework\TestCase;
 /**
  * Timestamp Config Test
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

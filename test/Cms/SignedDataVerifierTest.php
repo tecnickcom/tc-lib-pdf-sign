@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * SignedDataVerifierTest.php
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -34,7 +33,6 @@ use Test\Fixture\Der;
 /**
  * CMS SignedDataVerifier Test
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

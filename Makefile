@@ -1,6 +1,5 @@
 # makefile
 #
-# @since       2026-07-16
 # @category    Library
 # @package     PdfSign
 # @author      Nicola Asuni <info@tecnick.com>

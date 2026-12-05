@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * InteropTest.php
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -41,7 +40,6 @@ use Test\Fixture\Der;
  * response, and the timestamp token, and verifies the CRL signature against the
  * issuing certificate.
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

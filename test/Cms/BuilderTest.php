@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * BuilderTest.php
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -36,7 +35,6 @@ use Test\Fixture\Credentials;
 /**
  * CMS Builder Test
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

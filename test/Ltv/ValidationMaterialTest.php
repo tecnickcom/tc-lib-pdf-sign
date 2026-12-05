@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * ValidationMaterialTest.php
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -33,7 +32,6 @@ use Test\Fixture\Der;
 /**
  * ValidationMaterial Test
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

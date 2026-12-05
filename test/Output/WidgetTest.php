@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * WidgetTest.php
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -27,7 +26,6 @@ use PHPUnit\Framework\TestCase;
 /**
  * Widget Output Test
  *
- * @since     2026-07-15
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

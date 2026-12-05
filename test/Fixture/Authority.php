@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Authority.php
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -30,7 +29,6 @@ use RuntimeException;
  * fixtures are signed by one of the key pairs in test/data. See
  * test/data/generate.sh.
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

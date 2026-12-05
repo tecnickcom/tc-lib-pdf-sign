@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * CertificateTest.php
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -31,7 +30,6 @@ use Test\Fixture\Der;
 /**
  * Certificate Test
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

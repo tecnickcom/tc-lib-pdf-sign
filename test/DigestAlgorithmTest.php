@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * DigestAlgorithmTest.php
  *
- * @since     2026-07-17
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -29,7 +28,6 @@ use PHPUnit\Framework\TestCase;
 /**
  * DigestAlgorithm enum test
  *
- * @since     2026-07-17
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

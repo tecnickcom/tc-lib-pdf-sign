@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * SignatureProfileTest.php
  *
- * @since     2026-07-17
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -27,7 +26,6 @@ use PHPUnit\Framework\TestCase;
 /**
  * SignatureProfile enum test
  *
- * @since     2026-07-17
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

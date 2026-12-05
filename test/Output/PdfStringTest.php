@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * PdfStringTest.php
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -27,7 +26,6 @@ use PHPUnit\Framework\TestCase;
 /**
  * PdfString Test
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

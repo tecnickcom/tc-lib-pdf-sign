@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Der.php
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -28,7 +27,6 @@ use Com\Tecnick\Pdf\Sign\Cms\Certificate;
  * can produce a response that matches a request, and vary one field at a time to
  * check that the mismatch is caught.
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

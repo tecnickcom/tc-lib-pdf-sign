@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * SigningRequestTest.php
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -32,7 +31,6 @@ use Test\Fixture\Credentials;
 /**
  * CMS SigningRequest Test
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>

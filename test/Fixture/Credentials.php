@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Credentials.php
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
@@ -29,7 +28,6 @@ use OpenSSLCertificateSigningRequest;
  * dominates their runtime, so results are memoised per key type and curve for
  * the lifetime of the process.
  *
- * @since     2026-08-24
  * @category  Library
  * @package   PdfSign
  * @author    Nicola Asuni <info@tecnick.com>
