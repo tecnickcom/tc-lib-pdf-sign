@@ -26,6 +26,7 @@ use Com\Tecnick\Pdf\Sign\Exception;
 use OpenSSLAsymmetricKey;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\TestCase;
 use Test\Fixture\Authority;
 use Test\Fixture\Der;
@@ -68,10 +69,10 @@ final class SignedDataVerifierTest extends TestCase
         );
     }
 
+    #[DoesNotPerformAssertions]
     public function testVerifyAcceptsAGenuineToken(): void
     {
         $this->verifier->verify($this->token());
-        $this->expectNotToPerformAssertions();
     }
 
     /**
@@ -275,6 +276,7 @@ final class SignedDataVerifierTest extends TestCase
         $this->verifier->verify($token);
     }
 
+    #[DoesNotPerformAssertions]
     public function testVerifyAcceptsASignerNamedBySubjectKeyIdentifier(): void
     {
         // SignerIdentifier ::= CHOICE { issuerAndSerialNumber, subjectKeyIdentifier [0] }.
@@ -287,7 +289,6 @@ final class SignedDataVerifierTest extends TestCase
         );
 
         $this->verifier->verify($token);
-        $this->expectNotToPerformAssertions();
     }
 
     public function testVerifyResolvesASubjectKeyIdentifierPastACertificateCarryingNone(): void
@@ -698,6 +699,7 @@ final class SignedDataVerifierTest extends TestCase
         $this->verifier->verify($this->signedToken($tstInfo, $signedAttrs));
     }
 
+    #[DoesNotPerformAssertions]
     public function testVerifyReadsAnExplicitEssCertIdHashAlgorithm(): void
     {
         // ESSCertIDv2 hashAlgorithm is OPTIONAL and DEFAULT SHA-256, so a token that
@@ -714,7 +716,6 @@ final class SignedDataVerifierTest extends TestCase
             );
 
         $this->verifier->verify($this->signedToken($tstInfo, $signedAttrs));
-        $this->expectNotToPerformAssertions();
     }
 
     public function testVerifyRefusesTheLegacySigningCertificateAttributeByDefault(): void
@@ -737,6 +738,7 @@ final class SignedDataVerifierTest extends TestCase
         $this->verifier->verify($this->signedToken($tstInfo, $signedAttrs));
     }
 
+    #[DoesNotPerformAssertions]
     public function testVerifyAcceptsTheLegacySigningCertificateAttributeWhenAllowed(): void
     {
         $tstInfo = $this->der->tstInfo('x', '2.16.840.1.101.3.4.2.1');
@@ -752,9 +754,9 @@ final class SignedDataVerifierTest extends TestCase
             );
 
         (new SignedDataVerifier($this->asn1, allowSha1: true))->verify($this->signedToken($tstInfo, $signedAttrs));
-        $this->expectNotToPerformAssertions();
     }
 
+    #[DoesNotPerformAssertions]
     public function testVerifyAcceptsATokenWithoutASigningCertificateAttribute(): void
     {
         // The attribute is optional in CMS at large, so it is checked when present
@@ -763,7 +765,6 @@ final class SignedDataVerifierTest extends TestCase
             $this->der->tstInfo(\hash('sha256', 'payload', true), '2.16.840.1.101.3.4.2.1'),
             essCertDer: '',
         ));
-        $this->expectNotToPerformAssertions();
     }
 
     public function testVerifyDemandsTheSigningCertificateAttributeWhenRequired(): void
@@ -781,6 +782,7 @@ final class SignedDataVerifierTest extends TestCase
         (new SignedDataVerifier($this->asn1, requireSigningCertificate: true))->verify($token);
     }
 
+    #[DoesNotPerformAssertions]
     public function testVerifyAcceptsARequiredSigningCertificateAttributeThatIsPresent(): void
     {
         $token = $this->der->signedTimestampToken($this->der->tstInfo(
@@ -789,7 +791,6 @@ final class SignedDataVerifierTest extends TestCase
         ));
 
         (new SignedDataVerifier($this->asn1, requireSigningCertificate: true))->verify($token);
-        $this->expectNotToPerformAssertions();
     }
 
     public function testVerifyRejectsATokenWithTwoSignerInfos(): void
@@ -889,6 +890,7 @@ final class SignedDataVerifierTest extends TestCase
         ));
     }
 
+    #[DoesNotPerformAssertions]
     public function testVerifyAcceptsAnEmptyCrlsFieldInItsPlace(): void
     {
         $fields = $this->signedDataFields($this->token());
@@ -902,7 +904,6 @@ final class SignedDataVerifierTest extends TestCase
                 . $fields['signerInfos'],
             ),
         ));
-        $this->expectNotToPerformAssertions();
     }
 
     public function testVerifyRejectsASignerInfoVersionThatIsNotAnInteger(): void
@@ -958,10 +959,10 @@ final class SignedDataVerifierTest extends TestCase
         $this->verifier->verify($this->tokenWithSignerInfoTail($this->asn1->encodeNull()));
     }
 
+    #[DoesNotPerformAssertions]
     public function testVerifyAcceptsUnsignedAttributesAfterTheSignature(): void
     {
         $this->verifier->verify($this->tokenWithSignerInfoTail($this->asn1->encodeContext(1, '')));
-        $this->expectNotToPerformAssertions();
     }
 
     public function testVerifyRejectsBytesAfterTheUnsignedAttributes(): void
@@ -1065,10 +1066,10 @@ final class SignedDataVerifierTest extends TestCase
         $this->verifier->verify($this->sha1Token());
     }
 
+    #[DoesNotPerformAssertions]
     public function testVerifyAcceptsASha1MessageDigestWhenAllowed(): void
     {
         (new SignedDataVerifier($this->asn1, allowSha1: true))->verify($this->sha1Token());
-        $this->expectNotToPerformAssertions();
     }
 
     /**

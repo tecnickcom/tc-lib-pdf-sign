@@ -22,6 +22,7 @@ use Com\Tecnick\Pdf\Sign\Cms\Certificate;
 use Com\Tecnick\Pdf\Sign\Exception;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\TestCase;
 use Test\Fixture\Authority;
 use Test\Fixture\Credentials;
@@ -853,11 +854,11 @@ final class CertificateTest extends TestCase
         $this->assertSame($parsed['validTo_time_t'], $fields['not_after']);
     }
 
+    #[DoesNotPerformAssertions]
     public function testAssertValidAtAcceptsATimeInsideTheInterval(): void
     {
         $fields = $this->certificate->fields(Authority::ocsp()->certDer);
         $this->certificate->assertValidAt(Authority::ocsp()->certDer, $fields['not_before'] + 1);
-        $this->expectNotToPerformAssertions();
     }
 
     public function testAssertValidAtRejectsATimeBeforeNotBefore(): void
@@ -878,18 +879,18 @@ final class CertificateTest extends TestCase
         $this->certificate->assertValidAt(Authority::ocsp()->certDer, $fields['not_after'] + 86_400);
     }
 
+    #[DoesNotPerformAssertions]
     public function testAssertValidAtToleratesClockSkew(): void
     {
         $fields = $this->certificate->fields(Authority::ocsp()->certDer);
         $this->certificate->assertValidAt(Authority::ocsp()->certDer, $fields['not_before'] - 60, 300);
-        $this->expectNotToPerformAssertions();
     }
 
+    #[DoesNotPerformAssertions]
     public function testAssertUsableForSigningAcceptsASigningCertificate(): void
     {
         // The leaf fixture carries keyUsage digitalSignature, nonRepudiation.
         $this->certificate->assertUsableForSigning(Authority::leaf()->certDer);
-        $this->expectNotToPerformAssertions();
     }
 
     public function testAssertUsableForSigningRejectsACertificateThatCannotSign(): void
@@ -901,6 +902,7 @@ final class CertificateTest extends TestCase
         $this->certificate->assertUsableForSigning(Authority::ocsp()->certDer);
     }
 
+    #[DoesNotPerformAssertions]
     public function testAssertUsableForSigningAcceptsACertificateWithoutTheExtension(): void
     {
         // RFC 5280 section 4.2.1.3: a certificate with no KeyUsage extension is
@@ -911,7 +913,6 @@ final class CertificateTest extends TestCase
         }
 
         $this->certificate->assertUsableForSigning($cred['cert_der']);
-        $this->expectNotToPerformAssertions();
     }
 
     public function testAssertUsableForSigningRejectsAnUnreadableCertificate(): void
@@ -1428,9 +1429,9 @@ final class CertificateTest extends TestCase
         Certificate::toDer($this->asn1->encodeSequence($this->asn1->encodeOctetString(\str_repeat('x', 200))));
     }
 
+    #[DoesNotPerformAssertions]
     public function testAssertUsableForCrlSigningAcceptsAnAuthority(): void
     {
-        $this->expectNotToPerformAssertions();
         (new Certificate($this->asn1))->assertUsableForCrlSigning($this->caDer);
     }
 

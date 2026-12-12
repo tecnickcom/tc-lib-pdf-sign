@@ -26,6 +26,7 @@ use Com\Tecnick\Pdf\Sign\Timestamp\Config;
 use Com\Tecnick\Pdf\Sign\Timestamp\Request;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\TestCase;
 use Test\Fixture\Authority;
 use Test\Fixture\Der;
@@ -1200,6 +1201,7 @@ final class ClientTest extends TestCase
      * one whenever its clock_precision_digits is set.
      */
     #[DataProvider('fractionalGenTimeProvider')]
+    #[DoesNotPerformAssertions]
     public function testParseResponseAcceptsAFractionalGenTime(string $genTime): void
     {
         $client = $this->client();
@@ -1215,7 +1217,6 @@ final class ClientTest extends TestCase
             $request,
             self::NOW,
         );
-        $this->expectNotToPerformAssertions();
     }
 
     /**

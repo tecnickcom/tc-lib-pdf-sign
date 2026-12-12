@@ -21,6 +21,7 @@ use Com\Tecnick\Pdf\Sign\Cms\Asn1;
 use Com\Tecnick\Pdf\Sign\Exception;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -687,10 +688,10 @@ final class Asn1Test extends TestCase
         $this->asn1->decodeBitString($element);
     }
 
+    #[DoesNotPerformAssertions]
     public function testAssertSingleElement(): void
     {
         $this->asn1->assertSingleElement($this->asn1->encodeSequence('x'), 0x30, 'thing');
-        $this->expectNotToPerformAssertions();
     }
 
     /**

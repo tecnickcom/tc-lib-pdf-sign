@@ -23,6 +23,7 @@ use Com\Tecnick\Pdf\Sign\Cms\SignatureVerifier;
 use Com\Tecnick\Pdf\Sign\Exception;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\TestCase;
 use Test\Fixture\Authority;
 
@@ -49,6 +50,7 @@ final class SignatureVerifierTest extends TestCase
         $this->verifier = new SignatureVerifier($this->asn1);
     }
 
+    #[DoesNotPerformAssertions]
     public function testVerifyAcceptsAGenuineSignature(): void
     {
         $authority = Authority::ocsp();
@@ -60,10 +62,9 @@ final class SignatureVerifierTest extends TestCase
             $authority->sign($signed),
             $authority->certDer,
         );
-
-        $this->expectNotToPerformAssertions();
     }
 
+    #[DoesNotPerformAssertions]
     public function testVerifyAcceptsRsaEncryptionWithTheDigestTheCallerRead(): void
     {
         // RFC 3370 section 3.2: rsaEncryption identifies a PKCS #1 v1.5 signature
@@ -79,8 +80,6 @@ final class SignatureVerifierTest extends TestCase
             $authority->certDer,
             'sha256',
         );
-
-        $this->expectNotToPerformAssertions();
     }
 
     public function testVerifyRejectsRsaEncryptionWithTheWrongDigest(): void
@@ -294,6 +293,7 @@ final class SignatureVerifierTest extends TestCase
         $this->verifier->verify('payload', $this->algorithmIdentifier($oid), 'sig', Authority::ocsp()->certDer);
     }
 
+    #[DoesNotPerformAssertions]
     public function testVerifyAcceptsSha1WhenTheCallerOptsIn(): void
     {
         $signed = 'payload';
@@ -306,8 +306,6 @@ final class SignatureVerifierTest extends TestCase
             $signature,
             Authority::ocsp()->certDer,
         );
-
-        $this->expectNotToPerformAssertions();
     }
 
     public function testSha1IsNotInTheDefaultAlgorithmTable(): void
