@@ -977,7 +977,7 @@ final class CertificateTest extends TestCase
 
         $this->expectException(Exception::class);
         $this->expectExceptionMessageMatches('/does not hold a certificate/');
-        Certificate::pemToDer($details['key'] ?? '');
+        Certificate::pemToDer($details['key']);
     }
 
     public function testPemToDerRejectsMismatchedArmourLabels(): void
@@ -1743,7 +1743,7 @@ final class CertificateTest extends TestCase
 
         // 2.5.29.15 is keyUsage, which the fixture marks critical.
         $this->assertTrue($extensions['2.5.29.15']['critical'] ?? false);
-        $this->assertNotSame('', $extensions['2.5.29.31']['value'] ?? '');
+        $this->assertNotSame('', $extensions['2.5.29.31']['value']);
     }
 
     public function testExtensionsIsEmptyForACertificateCarryingNone(): void
