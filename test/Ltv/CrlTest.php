@@ -44,7 +44,7 @@ final class CrlTest extends TestCase
     /**
      * A moment inside the validity interval the fixture CRLs declare.
      */
-    private const NOW = 1_800_000_000;
+    private const int NOW = 1_800_000_000;
 
     private Asn1 $asn1;
 
@@ -54,6 +54,7 @@ final class CrlTest extends TestCase
 
     private string $issuerDer = '';
 
+    #[\Override]
     protected function setUp(): void
     {
         $this->asn1 = new Asn1();

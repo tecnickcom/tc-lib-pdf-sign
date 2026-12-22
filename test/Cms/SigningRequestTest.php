@@ -41,17 +41,18 @@ use Test\Fixture\Credentials;
 #[CoversClass(SigningRequest::class)]
 final class SigningRequestTest extends TestCase
 {
-    private const SIGNING_TIME = 1_700_000_000;
+    private const int SIGNING_TIME = 1_700_000_000;
 
     /**
      * CAdES signature-policy-identifier, the ICP-Brasil case from the request.
      */
-    private const OID_SIGNATURE_POLICY = '1.2.840.113549.1.9.16.2.15';
+    private const string OID_SIGNATURE_POLICY = '1.2.840.113549.1.9.16.2.15';
 
     private Asn1 $asn1;
 
     private string $certDer;
 
+    #[\Override]
     protected function setUp(): void
     {
         $this->asn1 = new Asn1();

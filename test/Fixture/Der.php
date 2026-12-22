@@ -36,11 +36,11 @@ use Com\Tecnick\Pdf\Sign\Cms\Certificate;
  */
 final class Der
 {
-    public const OID_SIGNED_DATA = '1.2.840.113549.1.7.2';
+    public const string OID_SIGNED_DATA = '1.2.840.113549.1.7.2';
 
-    public const OID_TST_INFO = '1.2.840.113549.1.9.16.1.4';
+    public const string OID_TST_INFO = '1.2.840.113549.1.9.16.1.4';
 
-    public const OID_OCSP_BASIC = '1.3.6.1.5.5.7.48.1.1';
+    public const string OID_OCSP_BASIC = '1.3.6.1.5.5.7.48.1.1';
 
     /**
      * Default thisUpdate for an OCSP response and for a CRL.
@@ -49,7 +49,7 @@ final class Der
      * follows, so the default sits inside that bound at the moment the test suites
      * check against (1_800_000_000), about 28 hours before it.
      */
-    public const RECENT_THIS_UPDATE = 1_799_900_000;
+    public const int RECENT_THIS_UPDATE = 1_799_900_000;
 
     private Asn1 $asn1;
 

@@ -44,6 +44,7 @@ final class SignatureVerifierTest extends TestCase
 
     private SignatureVerifier $verifier;
 
+    #[\Override]
     protected function setUp(): void
     {
         $this->asn1 = new Asn1();

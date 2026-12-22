@@ -49,12 +49,13 @@ final class ClientTest extends TestCase
      * The instant every fixture token is stamped at, and the one the codec checks
      * genTime against. Fixed so the suite does not depend on the wall clock.
      */
-    private const NOW = 1_700_000_000;
+    private const int NOW = 1_700_000_000;
 
     private Asn1 $asn1;
 
     private Der $der;
 
+    #[\Override]
     protected function setUp(): void
     {
         $this->asn1 = new Asn1();

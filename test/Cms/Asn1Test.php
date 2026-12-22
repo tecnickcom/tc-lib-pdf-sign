@@ -39,6 +39,7 @@ final class Asn1Test extends TestCase
 {
     private Asn1 $asn1;
 
+    #[\Override]
     protected function setUp(): void
     {
         $this->asn1 = new Asn1();

@@ -50,13 +50,14 @@ use Test\Fixture\Der;
 #[CoversNothing]
 final class InteropTest extends TestCase
 {
-    private const SIGNING_TIME = 1_700_000_000;
+    private const int SIGNING_TIME = 1_700_000_000;
 
     /**
      * @var list<string>
      */
     private array $paths = [];
 
+    #[\Override]
     protected function setUp(): void
     {
         if ($this->openssl() === null) {
@@ -64,6 +65,7 @@ final class InteropTest extends TestCase
         }
     }
 
+    #[\Override]
     protected function tearDown(): void
     {
         foreach ($this->paths as $path) {

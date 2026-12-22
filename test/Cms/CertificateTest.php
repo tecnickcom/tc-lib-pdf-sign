@@ -53,6 +53,7 @@ final class CertificateTest extends TestCase
 
     private string $caDer = '';
 
+    #[\Override]
     protected function setUp(): void
     {
         $this->asn1 = new Asn1();

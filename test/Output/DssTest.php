@@ -38,6 +38,7 @@ final class DssTest extends TestCase
 {
     private Dss $dss;
 
+    #[\Override]
     protected function setUp(): void
     {
         $this->dss = new Dss();

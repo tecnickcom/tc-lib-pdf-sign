@@ -38,6 +38,7 @@ final class WidgetTest extends TestCase
 {
     private Widget $widget;
 
+    #[\Override]
     protected function setUp(): void
     {
         $this->widget = new Widget();

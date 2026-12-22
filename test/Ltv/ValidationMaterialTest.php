@@ -46,7 +46,7 @@ final class ValidationMaterialTest extends TestCase
     /**
      * A moment inside the validity interval the fixture responses declare.
      */
-    private const NOW = 1_800_000_000;
+    private const int NOW = 1_800_000_000;
 
     private ValidationMaterial $material;
 
@@ -64,6 +64,7 @@ final class ValidationMaterialTest extends TestCase
 
     private string $caDer = '';
 
+    #[\Override]
     protected function setUp(): void
     {
         $this->ocsp = new OcspClient();

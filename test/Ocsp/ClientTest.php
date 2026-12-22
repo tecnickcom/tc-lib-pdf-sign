@@ -46,7 +46,7 @@ final class ClientTest extends TestCase
     /**
      * A moment inside the validity interval the fixture responses declare.
      */
-    private const NOW = 1_800_000_000;
+    private const int NOW = 1_800_000_000;
 
     private Asn1 $asn1;
 
@@ -60,6 +60,7 @@ final class ClientTest extends TestCase
 
     private string $caDer = '';
 
+    #[\Override]
     protected function setUp(): void
     {
         $this->asn1 = new Asn1();

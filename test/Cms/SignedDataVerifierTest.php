@@ -50,6 +50,7 @@ final class SignedDataVerifierTest extends TestCase
 
     private SignedDataVerifier $verifier;
 
+    #[\Override]
     protected function setUp(): void
     {
         $this->asn1 = new Asn1();

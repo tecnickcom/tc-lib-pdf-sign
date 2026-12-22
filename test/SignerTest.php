@@ -52,18 +52,19 @@ final class SignerTest extends TestCase
     /**
      * A moment inside the validity interval the fixture responses declare.
      */
-    private const NOW = 1_800_000_000;
+    private const int NOW = 1_800_000_000;
 
-    private const SIGNING_TIME = 1_700_000_000;
+    private const int SIGNING_TIME = 1_700_000_000;
 
-    private const OID_SIGNATURE_TIMESTAMP = '1.2.840.113549.1.9.16.2.14';
+    private const string OID_SIGNATURE_TIMESTAMP = '1.2.840.113549.1.9.16.2.14';
 
-    private const OID_SIGNING_TIME = '1.2.840.113549.1.9.5';
+    private const string OID_SIGNING_TIME = '1.2.840.113549.1.9.5';
 
     private Asn1 $asn1;
 
     private Der $der;
 
+    #[\Override]
     protected function setUp(): void
     {
         $this->asn1 = new Asn1();

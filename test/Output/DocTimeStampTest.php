@@ -39,6 +39,7 @@ final class DocTimeStampTest extends TestCase
 {
     private DocTimeStamp $docTimeStamp;
 
+    #[\Override]
     protected function setUp(): void
     {
         $this->docTimeStamp = new DocTimeStamp();

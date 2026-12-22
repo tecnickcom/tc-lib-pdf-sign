@@ -40,16 +40,17 @@ final class SignatureTest extends TestCase
 {
     private Signature $signature;
 
+    #[\Override]
     protected function setUp(): void
     {
         $this->signature = new Signature();
     }
 
-    private const DOCMDP_REFERENCE =
+    private const string DOCMDP_REFERENCE =
         ' /Reference [ << /Type /SigRef /TransformMethod /DocMDP'
             . ' /TransformParams << /Type /TransformParams /P 2 /V /1.2 >> >> ]';
 
-    private const DATE_VALUE = "(D:20231114221320+00'00')";
+    private const string DATE_VALUE = "(D:20231114221320+00'00')";
 
     public function testValueObjectWithReferenceAndInfo(): void
     {

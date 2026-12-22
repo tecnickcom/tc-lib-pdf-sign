@@ -46,10 +46,11 @@ use Test\Fixture\Credentials;
 #[CoversClass(SignatureEncoding::class)]
 final class BuilderTest extends TestCase
 {
-    private const SIGNING_TIME = 1_700_000_000;
+    private const int SIGNING_TIME = 1_700_000_000;
 
     private Asn1 $asn1;
 
+    #[\Override]
     protected function setUp(): void
     {
         $this->asn1 = new Asn1();
