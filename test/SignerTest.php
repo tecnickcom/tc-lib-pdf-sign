@@ -612,7 +612,7 @@ final class SignerTest extends TestCase
         );
 
         $ocspUrls = [];
-        $ocspTransport = static function (string $url) use (&$ocspUrls): bool {
+        $ocspTransport = static function (string $url) use (&$ocspUrls): false {
             $ocspUrls[] = $url;
             return false;
         };
@@ -632,7 +632,7 @@ final class SignerTest extends TestCase
         $caPem = (string) \file_get_contents(__DIR__ . '/data/ltv_ca.pem');
 
         $urls = [];
-        $crlTransport = static function (string $url) use (&$urls): bool {
+        $crlTransport = static function (string $url) use (&$urls): false {
             $urls[] = $url;
             return false;
         };
@@ -701,7 +701,7 @@ final class SignerTest extends TestCase
 
             (new Signer())->collectValidationMaterial(
                 [],
-                static function (string $url) use (&$urls): bool {
+                static function (string $url) use (&$urls): false {
                     $urls[] = $url;
                     return false;
                 },
